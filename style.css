@@ -1,0 +1,175 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #ffdde1, #ee9ca7);
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+}
+
+/* Petals background */
+.petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Main card */
+.card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 30px 25px 35px;
+  border-radius: 18px;
+  text-align: center;
+  width: min(420px, 90vw);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+.card h1 {
+  font-size: 2.4rem;
+  color: #c2185b;
+  margin-bottom: 4px;
+}
+
+.card .small {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+/* Your rose image */
+.big-rose-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.big-rose-img {
+  max-width: 180px;
+  width: 55vw;
+  height: auto;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.25));
+  animation: gentle-bounce 2.5s ease-in-out infinite;
+}
+
+/* Buttons */
+#surpriseBtn,
+#musicBtn {
+  margin-top: 6px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #ff4b7d, #c2185b);
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(194, 24, 91, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.25s ease;
+  display: inline-block;
+}
+
+#musicBtn {
+  margin-right: 6px;
+}
+
+#surpriseBtn:hover,
+#musicBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 18px rgba(194, 24, 91, 0.55);
+}
+
+#surpriseBtn:active,
+#musicBtn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 4px 8px rgba(194, 24, 91, 0.45);
+}
+
+/* Hidden message */
+#message {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px dashed #f48fb1;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+#message h2 {
+  font-size: 1.3rem;
+  color: #c2185b;
+  margin-bottom: 6px;
+}
+
+#message p {
+  font-size: 0.95rem;
+  color: #444;
+  line-height: 1.6;
+}
+
+#message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hidden {
+  display: block;
+}
+
+/* Petal animation */
+.petal {
+  position: absolute;
+  top: -10vh;
+  color: #ff4b7d;
+  font-size: 18px;
+  opacity: 0.9;
+  animation: fall 7s linear infinite;
+}
+
+/* Animations */
+@keyframes gentle-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) translateX(40px) rotate(250deg);
+    opacity: 0;
+  }
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 18px 30px;
+  }
+
+  .card h1 {
+    font-size: 2rem;
+  }
+
+  .big-rose-img {
+    max-width: 150px;
+  }
+}

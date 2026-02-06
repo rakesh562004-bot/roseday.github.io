@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Rose Day 🌹</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="petals"></div>
+
+  <div class="card">
+    <h1>Happy Rose Day 🌹</h1>
+    <p class="small">For my special person</p>
+
+    <!-- Your rose image -->
+    <div class="big-rose-wrapper">
+      <!-- Make sure rose.png (or your file name) is in the same folder -->
+      <img src="rose.png" alt="Rose" class="big-rose-img" />
+    </div>
+
+    <!-- Background song: add your audio file here -->
+    <audio id="bg-music" loop>
+      <!-- Replace 'song.mp3' with your file name or URL -->
+      <source src="song.mp3" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+
+    <button id="musicBtn">Play Music 🎵</button>
+
+    <button id="surpriseBtn">Tap for a surprise</button>
+
+    <div id="message" class="hidden">
+      <h2>My Rose for You 🌹 💋💋💋</h2>
+      <p>
+        Like this rose, my feelings for you keep blooming every day.<br />
+        Thank you for being in my life💞. Happy Rose Day!
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
